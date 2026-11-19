@@ -17,7 +17,7 @@ public class HomeController {
         return Map.of(
                 "servicio", "Microservicio de productos - Pastelería Mil Sabores",
                 "estado", "activo",
-                "documentacion", "/swagger-ui.html",
+                "documentacion", "/doc/swagger-ui.html",
                 "endpoints", List.of("/api/auth/login", "/api/productos", "/api/categorias"));
     }
 }

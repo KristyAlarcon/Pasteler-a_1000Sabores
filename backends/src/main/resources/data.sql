@@ -1,12 +1,12 @@
-INSERT IGNORE INTO categoria (id, nombre, descripcion) VALUES
-(1, 'Tortas Cuadradas', NULL),
-(2, 'Tortas Circulares', NULL),
-(3, 'Postres Individuales', NULL),
-(4, 'Productos Sin Azúcar', NULL),
-(5, 'Pastelería Tradicional', NULL),
-(6, 'Productos Sin Gluten', NULL),
-(7, 'Productos Vegana', NULL),
-(8, 'Tortas Especiales', NULL);
+INSERT IGNORE INTO categoria (id, nombre) VALUES
+(1, 'Tortas Cuadradas'),
+(2, 'Tortas Circulares'),
+(3, 'Postres Individuales'),
+(4, 'Productos Sin Azúcar'),
+(5, 'Pastelería Tradicional'),
+(6, 'Productos Sin Gluten'),
+(7, 'Productos Vegana'),
+(8, 'Tortas Especiales');
 
 INSERT IGNORE INTO producto (codigo, nombre, tipo, precio, descripcion, icono, categoria_id) VALUES
 ('TC001', 'Torta Cuadrada de Chocolate', 'cuadrada', 45000, 'Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales.', 'cake', 1),
@@ -26,5 +26,5 @@ INSERT IGNORE INTO producto (codigo, nombre, tipo, precio, descripcion, icono, c
 ('TE001', 'Torta Especial de Cumpleaños', NULL, 55000, 'Diseñada especialmente para celebraciones, personalizable con decoraciones y mensajes únicos.', 'celebration', 8),
 ('TE002', 'Torta Especial de Boda', NULL, 60000, 'Elegante y deliciosa, esta torta está diseñada para ser el centro de atención en cualquier boda.', 'celebration', 8);
 
-INSERT IGNORE INTO usuario (id, nombre, correo, password, rol) VALUES
-(1, 'Administrador', 'admin@milsabores.cl', '$2a$10$lZRO1PVJxH.oE6Kh.LcBHuBXN7CvkOMud7DidyVexci.YUAKNo/l2', 'ADMIN');
+INSERT IGNORE INTO usuario (id_usuario, username, password) VALUES
+(1, 'admin', '$2a$10$lZRO1PVJxH.oE6Kh.LcBHuBXN7CvkOMud7DidyVexci.YUAKNo/l2');

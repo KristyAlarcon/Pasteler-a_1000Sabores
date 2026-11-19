@@ -1,9 +1,11 @@
 package com.duoc.pasteleria.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.duoc.pasteleria.models.dto.AuthResponse;
 import com.duoc.pasteleria.models.dto.LoginRequest;
@@ -23,6 +25,10 @@ public class AuthController {
 
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest solicitud) {
-        return authService.login(solicitud);
+        AuthResponse respuesta = authService.login(solicitud);
+        if (respuesta == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos.");
+        }
+        return respuesta;
     }
 }
