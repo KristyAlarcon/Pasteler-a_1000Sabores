@@ -41,10 +41,10 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
         
-                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro").permitAll()
-                .requestMatchers("/", "/api", "/api/", "/error").permitAll()
-                .requestMatchers("/doc/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/web/auth/login", "/web/auth/registro").permitAll()
+                .requestMatchers("/", "/web", "/web/", "/error").permitAll()
+                .requestMatchers("/doc/**", "/swagger-ui/**", "/v3/web-docs/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/web/productos/**", "/web/categorias/**").permitAll()
                 .anyRequest().authenticated()
             )
             // sin token (o con token vencido) responde 401

@@ -22,7 +22,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/categorias")
+@RequestMapping("/web/categorias")
 @RequiredArgsConstructor
 @Tag(name = "Categorías", description = "Categorías del catálogo")
 public class CategoriaController {

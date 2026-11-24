@@ -1,0 +1,61 @@
+### ===== AUTH ===== # Copia el token que devuelve /auth/login en la variable de abajo (dura 15 minutos) @token = PEGAR_TOKEN_AQUI
+
+### Registrar usuario 
+POST http://localhost:8080/web/auth/registro HTTP/1.1
+content-type: application/json
+
+{
+    "username": "adm",
+    "password": "adm"
+}
+
+###Login ----
+POST http://localhost:8080/web/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "username": "adm",
+    "password": "adm"
+}
+
+
+
+### ===== CATEGORIA =====
+
+### Listar categorias GET http://localhost:8080/categoria HTTP/1.1 Authorization: Bearer {{token}}
+
+### Obtener categoria por id GET http://localhost:8080/categoria/1 HTTP/1.1 Authorization: Bearer {{token}}
+
+### Crear categoria POST http://localhost:8080/categoria HTTP/1.1 Authorization: Bearer {{token}} content-type: application/json
+
+{
+"nombreCategoria": "SUV"
+}
+
+### Actualizar categoria PUT http://localhost:8080/categoria/1 HTTP/1.1 Authorization: Bearer {{token}} content-type: application/json
+
+{
+"nombreCategoria": "Sedan"
+}
+
+### Eliminar categoria DELETE http://localhost:8080/categoria/1 HTTP/1.1 Authorization: Bearer {{token}}
+
+### ===== PRODUCTOS =====
+
+### Listar productos GET http://localhost:8080/productos HTTP/1.1 Authorization: Bearer {{token}}
+
+### Obtener productos por id GET http://localhost:8080/productos/1 HTTP/1.1 Authorization: Bearer {{token}}
+
+### Crear productos POST http://localhost:8080/productos HTTP/1.1 Authorization: Bearer {{token}} content-type: application/json
+
+{
+"marca": "Toyota", "color": "Rojo", "categoria": { "idCategoria": 1 }
+}
+
+### Actualizar productos PUT http://localhost:8080/productos/1 HTTP/1.1 Authorization: Bearer {{token}} content-type: application/json
+
+{
+"marca": "Toyota", "color": "Azul", "categoria": { "idCategoria": 1 }
+}
+
+### Eliminar productos DELETE http://localhost:8080/productos/1 HTTP/1.1 Authorization: Bearer {{token}}

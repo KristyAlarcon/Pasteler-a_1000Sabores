@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Form, Button } from "react-bootstrap";
-import App_alert from "../../alert/alert";
+import App_alert from "../alert/alert";
 import styles from "./formulario.module.css";
 
 function Formulario({ campos, titulo, textoBoton, className, onGuardar, onCambio, valoresIniciales = {}, children, pie }){

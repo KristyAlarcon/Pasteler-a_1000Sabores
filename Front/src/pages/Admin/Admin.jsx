@@ -3,7 +3,6 @@ import { Table, Button } from "react-bootstrap";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import Formulario from "../../components/Formulario/formulario";
-import App_alert from "../../alert/alert";
 import styles from "./admin.module.css";
 import { obtenerProductos, agregarProducto, actualizarProducto, eliminarProducto, categorias } from "../../data/productos";
 
