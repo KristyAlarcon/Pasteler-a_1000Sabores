@@ -1,61 +1,106 @@
-### ===== AUTH ===== # Copia el token que devuelve /auth/login en la variable de abajo (dura 15 minutos) @token = PEGAR_TOKEN_AQUI
+### ===== AUTH =====
+# Copia el token que devuelve /web/auth/login en la variable de abajo (dura 5 minutos)
+@token = eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhbmFAZHVvY3VjLmNsIiwicm9sIjoiQ0xJRU5URSIsImlhdCI6MTc5NTY5NjEyOCwiZXhwIjoxNzk1Njk2NDI4fQ.C3yAwZYbKD-G8WMV_5S-K5mSjqJB2oVs7Tkgz5caPC-n_rGjLBKjUACpxiotxDqe
 
-### Registrar usuario 
+### Registrar usuario (queda como CLIENTE)
 POST http://localhost:8080/web/auth/registro HTTP/1.1
 content-type: application/json
 
 {
-    "username": "adm",
-    "password": "adm"
+    "nombre": "Ana",
+    "apellido": "Pérez",
+    "run": "12.345.678-9",
+    "fechaNacimiento": "1970-05-10",
+    "correo": "ana@duocuc.cl",
+    "password": "clave1",
+    "codigoPromocional": "FELICES50"
 }
 
-###Login ----
+### Login administrador
 POST http://localhost:8080/web/auth/login HTTP/1.1
 content-type: application/json
 
 {
-    "username": "adm",
-    "password": "adm"
+    "correo": "admin@milsabores.cl",
+    "password": "admin123"
 }
 
-
-
-### ===== CATEGORIA =====
-
-### Listar categorias GET http://localhost:8080/categoria HTTP/1.1 Authorization: Bearer {{token}}
-
-### Obtener categoria por id GET http://localhost:8080/categoria/1 HTTP/1.1 Authorization: Bearer {{token}}
-
-### Crear categoria POST http://localhost:8080/categoria HTTP/1.1 Authorization: Bearer {{token}} content-type: application/json
+###Login 
+POST http://localhost:8080/web/auth/login HTTP/1.1
+content-type: application/json
 
 {
-"nombreCategoria": "SUV"
+    "correo": "ana@duocuc.cl",
+    "password": "clave1"
 }
+### ===== CATEGORIAS =====
 
-### Actualizar categoria PUT http://localhost:8080/categoria/1 HTTP/1.1 Authorization: Bearer {{token}} content-type: application/json
+### Listar categorias
+GET http://localhost:8080/web/categorias HTTP/1.1
+
+
+### Crear categoria
+POST http://localhost:8080/web/categorias HTTP/1.1
+Authorization: Bearer {{token}}
+content-type: application/json
 
 {
-"nombreCategoria": "Sedan"
+    "nombre": "Galletas"
 }
 
-### Eliminar categoria DELETE http://localhost:8080/categoria/1 HTTP/1.1 Authorization: Bearer {{token}}
+### Actualizar categoria
+PUT http://localhost:8080/web/categorias/9 HTTP/1.1
+Authorization: Bearer {{token}}
+content-type: application/json
+
+{
+    "nombre": "Galletas y Queques"
+}
+
+### Eliminar categoria
+DELETE http://localhost:8080/web/categorias/9 HTTP/1.1
+Authorization: Bearer {{token}}
 
 ### ===== PRODUCTOS =====
 
-### Listar productos GET http://localhost:8080/productos HTTP/1.1 Authorization: Bearer {{token}}
+### Listar productos
+GET http://localhost:8080/web/productos HTTP/1.1
 
-### Obtener productos por id GET http://localhost:8080/productos/1 HTTP/1.1 Authorization: Bearer {{token}}
+### Listar productos de una categoria
+GET http://localhost:8080/web/productos?categoriaId=7 HTTP/1.1
 
-### Crear productos POST http://localhost:8080/productos HTTP/1.1 Authorization: Bearer {{token}} content-type: application/json
+### Obtener producto por codigo
+GET http://localhost:8080/web/productos/TC001 HTTP/1.1
+
+### Crear producto
+POST http://localhost:8080/web/productos HTTP/1.1
+Authorization: Bearer {{token}}
+content-type: application/json
 
 {
-"marca": "Toyota", "color": "Rojo", "categoria": { "idCategoria": 1 }
+    "codigo": "TC003",
+    "nombre": "Torta Cuadrada de Lúcuma",
+    "tipo": "cuadrada",
+    "precio": 46000,
+    "descripcion": "Torta de lúcuma con crema chantilly.",
+    "icono": "cake",
+    "categoria": { "id": 1 }
 }
 
-### Actualizar productos PUT http://localhost:8080/productos/1 HTTP/1.1 Authorization: Bearer {{token}} content-type: application/json
+### Actualizar producto
+PUT http://localhost:8080/web/productos/TC003 HTTP/1.1
+Authorization: Bearer {{token}}
+content-type: application/json
 
 {
-"marca": "Toyota", "color": "Azul", "categoria": { "idCategoria": 1 }
+    "nombre": "Torta Cuadrada de Lúcuma",
+    "tipo": "cuadrada",
+    "precio": 48000,
+    "descripcion": "Torta de lúcuma con crema chantilly y nueces.",
+    "icono": "cake",
+    "categoria": { "id": 1 }
 }
 
-### Eliminar productos DELETE http://localhost:8080/productos/1 HTTP/1.1 Authorization: Bearer {{token}}
+### Eliminar producto
+DELETE http://localhost:8080/web/productos/TC003 HTTP/1.1
+Authorization: Bearer {{token}}

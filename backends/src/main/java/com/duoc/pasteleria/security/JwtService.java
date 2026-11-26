@@ -8,6 +8,9 @@ import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.duoc.pasteleria.models.entities.Usuario;
+
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -24,26 +27,26 @@ public class JwtService {
         this.expiracionMinutos = expiracionMinutos;
     }
 
-    public String generarToken(String username){
+    public String generarToken(Usuario usuario){
         Date ahora = new Date();
         Date expiracion = new Date(ahora.getTime() + getExpiracionSegundos() * 1000);
         return Jwts.builder()
-                .subject(username)
+                .subject(usuario.getCorreo())
+                .claim("rol", usuario.getRol())
                 .issuedAt(ahora)
                 .expiration(expiracion)
                 .signWith(key)
                 .compact();
     }
 
-    // devuelve el username si el token es valido y no ha expirado, si no null
-    public String validarToken(String token){
+    // devuelve los datos del token si es valido y no ha expirado, si no null
+    public Claims validarToken(String token){
         try {
             return Jwts.parser()
                     .verifyWith(key)
                     .build()
                     .parseSignedClaims(token)
-                    .getPayload()
-                    .getSubject();
+                    .getPayload();
         } catch (JwtException | IllegalArgumentException e) {
             return null;
         }

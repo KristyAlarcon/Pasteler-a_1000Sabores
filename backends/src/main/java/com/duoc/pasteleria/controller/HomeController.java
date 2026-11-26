@@ -18,6 +18,6 @@ public class HomeController {
                 "servicio", "Microservicio de productos - Pastelería Mil Sabores",
                 "estado", "activo",
                 "documentacion", "/doc/swagger-ui.html",
-                "endpoints", List.of("/api/auth/login", "/api/productos", "/api/categorias"));
+                "endpoints", List.of("/web/auth/registro", "/web/auth/login", "/web/productos", "/web/categorias"));
     }
 }

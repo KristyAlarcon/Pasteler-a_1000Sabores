@@ -26,5 +26,5 @@ INSERT IGNORE INTO producto (codigo, nombre, tipo, precio, descripcion, icono, c
 ('TE001', 'Torta Especial de Cumpleaños', NULL, 55000, 'Diseñada especialmente para celebraciones, personalizable con decoraciones y mensajes únicos.', 'celebration', 8),
 ('TE002', 'Torta Especial de Boda', NULL, 60000, 'Elegante y deliciosa, esta torta está diseñada para ser el centro de atención en cualquier boda.', 'celebration', 8);
 
-INSERT IGNORE INTO usuario (id_usuario, username, password) VALUES
-(1, 'admin', '$2a$10$lZRO1PVJxH.oE6Kh.LcBHuBXN7CvkOMud7DidyVexci.YUAKNo/l2');
+INSERT IGNORE INTO usuario (id_usuario, nombre, apellido, run, fecha_nacimiento, correo, password, codigo_promocional, es_estudiante_duoc, descuento, rol) VALUES
+(1, 'Administrador', 'Mil Sabores', '11.111.111-1', '1990-01-01', 'admin@milsabores.cl', '$2a$10$lZRO1PVJxH.oE6Kh.LcBHuBXN7CvkOMud7DidyVexci.YUAKNo/l2', NULL, false, 0, 'ADMIN');

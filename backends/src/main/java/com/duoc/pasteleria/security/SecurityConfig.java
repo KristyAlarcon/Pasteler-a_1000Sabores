@@ -43,12 +43,15 @@ public class SecurityConfig {
         
                 .requestMatchers(HttpMethod.POST, "/web/auth/login", "/web/auth/registro").permitAll()
                 .requestMatchers("/", "/web", "/web/", "/error").permitAll()
-                .requestMatchers("/doc/**", "/swagger-ui/**", "/v3/web-docs/**").permitAll()
+                .requestMatchers("/doc/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/web/productos/**", "/web/categorias/**").permitAll()
+                .requestMatchers("/web/productos/**", "/web/categorias/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             // sin token (o con token vencido) responde 401
-            .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+            .exceptionHandling(e -> e
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                .accessDeniedHandler((solicitud, respuesta, error) -> respuesta.setStatus(HttpStatus.FORBIDDEN.value())))
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
@@ -61,9 +64,9 @@ public class SecurityConfig {
     // evita que Spring cree un usuario en memoria con password generada
     @Bean
     public UserDetailsService userDetailsService(UsuarioRepository usuarioRepository){
-        return username -> usuarioRepository.findByUsername(username)
-                .map(u -> User.withUsername(u.getUsername()).password(u.getPassword()).build())
-                .orElseThrow(() -> new UsernameNotFoundException(username));
+        return correo -> usuarioRepository.findByCorreo(correo)
+                .map(u -> User.withUsername(u.getCorreo()).password(u.getPassword()).roles(u.getRol()).build())
+                .orElseThrow(() -> new UsernameNotFoundException(correo));
     }
 
     // CORS para todos los endpoints: cualquier origen, metodo y header
@@ -80,4 +83,4 @@ public class SecurityConfig {
         return source;
     }
 
-}
+}
