@@ -1,7 +1,12 @@
 import { request } from "./client";
 
-export const obtenerProductos = () => request("/productos");
-export const buscarProducto = (id) => request(`/productos/${id}`);
-export const agregarProducto = (productos) => request("/productos","POST",productos);
-export const eliminarProducto = (id) => request(`/productos/${id}`,"DELETE");
-export const actualizarProducto = (id, productos) => request(`/productos/${id}`,"PUT",vehiculo);
+// GET /web/productos (público). categoriaId es opcional para filtrar en el servidor
+export const obtenerProductos = (categoriaId) =>
+    request(categoriaId ? `/web/productos?categoriaId=${categoriaId}` : "/web/productos");
+
+export const buscarProducto = (codigo) => request(`/web/productos/${codigo}`);
+
+// Las siguientes requieren token de ADMIN
+export const agregarProducto = (producto) => request("/web/productos", "POST", producto);
+export const actualizarProducto = (codigo, producto) => request(`/web/productos/${codigo}`, "PUT", producto);
+export const eliminarProducto = (codigo) => request(`/web/productos/${codigo}`, "DELETE");

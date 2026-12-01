@@ -1,3 +1,4 @@
 import { request } from "./client";
 
-export const obtenerCategorias = ()  => request("/categoria");
+// GET /web/categorias (público) -> [{ id, nombre }]
+export const obtenerCategorias = () => request("/web/categorias");

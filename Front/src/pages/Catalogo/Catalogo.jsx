@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal, Form, Button, Toast, ToastContainer } from "react-bootstrap";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import styles from "./catalogo.module.css";
-import { obtenerProductos, categorias } from "../../data/productos";
+import { obtenerProductos } from "../../api/productosApi";
+import { obtenerCategorias } from "../../api/categoriaApi";
 
 
 function formatearPrecio(numero){
@@ -11,11 +12,25 @@ function formatearPrecio(numero){
 }
 
 function Catalogo(){
-    // Productos desde el archivo de datos (incluye los cambios del administrador)
-    const [productos] = useState(obtenerProductos);
+    // Datos que llegan desde el backend (GET /web/productos y GET /web/categorias)
+    const [productos, setProductos] = useState([]);
+    const [categorias, setCategorias] = useState([]);
+    const [errorCarga, setErrorCarga] = useState("");
     const [carrito, setCarrito] = useState(JSON.parse(localStorage.getItem("carrito")) || []);
 
-    // Filtros
+    // Se ejecuta una vez al montar la página: pide productos y categorías en paralelo
+    useEffect(function () {
+        Promise.all([obtenerProductos(), obtenerCategorias()])
+            .then(function ([listaProductos, listaCategorias]) {
+                setProductos(listaProductos);
+                setCategorias(listaCategorias);
+            })
+            .catch(function (error) {
+                setErrorCarga(error.message);
+            });
+    }, []);
+
+    // Filtros (categoriaElegida guarda el id de la categoría como texto)
     const [categoriaElegida, setCategoriaElegida] = useState("");
     const [tipoElegido, setTipoElegido] = useState("");
     const [orden, setOrden] = useState("relevancia");
@@ -32,8 +47,9 @@ function Catalogo(){
 
     function obtenerProductosFiltrados(){
         let resultado = productos.filter(function (producto) {
+            // producto.categoria es un objeto { id, nombre } que viene del backend
             const coincideCategoria =
-                categoriaElegida.length === 0 || producto.categoria === categoriaElegida;
+                categoriaElegida.length === 0 || String(producto.categoria.id) === categoriaElegida;
             const coincideTipo = tipoElegido.length === 0 || producto.tipo === tipoElegido;
 
             return coincideCategoria && coincideTipo;
@@ -122,8 +138,8 @@ function Catalogo(){
                                 <Form.Label>Categoría</Form.Label>
                                 <Form.Select value={categoriaElegida} onChange={(e) => setCategoriaElegida(e.target.value)}>
                                     <option value="">Todas las categorías</option>
-                                    {categorias.map((nombreCategoria) => (
-                                        <option key={nombreCategoria} value={nombreCategoria}>{nombreCategoria}</option>
+                                    {categorias.map((categoria) => (
+                                        <option key={categoria.id} value={String(categoria.id)}>{categoria.nombre}</option>
                                     ))}
                                 </Form.Select>
                             </Form.Group>
@@ -147,6 +163,8 @@ function Catalogo(){
                         </div>
                     </div>
 
+                    {errorCarga && <p className="text-danger">No se pudo cargar el catálogo: {errorCarga}</p>}
+
                     <p id="contador-resultados" className="texto-secundario">{listaProductos.length + " producto(s) encontrado(s)."}</p>
 
                     <div className="row g-4" id="grid-productos">
@@ -155,7 +173,7 @@ function Catalogo(){
                                 <div className={"card h-100 " + styles.productoCard} onClick={() => abrirModalProducto(producto)}>
                                     <div className={styles.productoMedia}><i className="material-icons">{producto.icono}</i></div>
                                     <div className="card-body d-flex flex-column">
-                                        <span className={styles.chipCategoria}>{producto.categoria}</span>
+                                        <span className={styles.chipCategoria}>{producto.categoria.nombre}</span>
                                         <p className={styles.productoNombre}>{producto.nombre}</p>
                                         <p className={styles.productoDesc}>{producto.descripcion}</p>
                                         <p className={styles.productoPrecio}>${formatearPrecio(producto.precio)}</p>

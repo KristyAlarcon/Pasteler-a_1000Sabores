@@ -1,6 +1,6 @@
 ### ===== AUTH =====
 # Copia el token que devuelve /web/auth/login en la variable de abajo (dura 5 minutos)
-@token = eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhbmFAZHVvY3VjLmNsIiwicm9sIjoiQ0xJRU5URSIsImlhdCI6MTc5NTY5NjEyOCwiZXhwIjoxNzk1Njk2NDI4fQ.C3yAwZYbKD-G8WMV_5S-K5mSjqJB2oVs7Tkgz5caPC-n_rGjLBKjUACpxiotxDqe
+@token = eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbkBtaWxzYWJvcmVzLmNsIiwicm9sIjoiQURNSU4iLCJpYXQiOjE3OTYwOTk1MDYsImV4cCI6MTc5NjA5OTgwNn0.KhwVHphWh5VaT54jyXr_KYIW2IcXMN9QiJGSULzU8iWr2bPtIO6KPf45SiQFnwEL
 
 ### Registrar usuario (queda como CLIENTE)
 POST http://localhost:8080/web/auth/registro HTTP/1.1

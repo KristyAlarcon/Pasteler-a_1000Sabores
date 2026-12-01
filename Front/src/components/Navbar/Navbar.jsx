@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Navbar as BarraNavegacion, Nav, Container, Badge } from "react-bootstrap";
+import { cerrarSesion as limpiarSesion } from "../../auth/auth";
 import styles from "./navbar.module.css";
 
 function Navbar(){
@@ -16,7 +17,8 @@ function Navbar(){
 
     function cerrarSesion(evento){
         evento.preventDefault();
-        localStorage.removeItem("sesion");
+        // Borra el token JWT y los datos de sesión
+        limpiarSesion();
         setSesion(null);
         navigate('/');
     }

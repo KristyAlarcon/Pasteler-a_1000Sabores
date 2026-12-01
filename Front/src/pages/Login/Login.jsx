@@ -2,6 +2,8 @@ import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import Formulario from "../../components/Formulario/formulario";
+import { login } from "../../api/authApi";
+import { guardarSesion } from "../../auth/auth";
 import styles from "./login.module.css";
 
 const camposLogin = [
@@ -30,29 +32,24 @@ function Login(){
         return true;
     }
 
-    function iniciarSesion(valores, alerta){
+    // POST /web/auth/login: el backend valida la contraseña (BCrypt) y devuelve un JWT
+    async function iniciarSesion(valores, alerta){
         if (validar(valores, alerta) == false) {
             return;
         }
 
-        const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-        const usuario = usuarios.find((u) => u.correo === valores.email.trim().toLowerCase());
+        try {
+            const respuesta = await login(valores.email.trim().toLowerCase(), valores.password);
+            guardarSesion(respuesta);
+            alerta("¡Bienvenido/a de nuevo, " + respuesta.nombre + "!", "success");
 
-        if (!usuario) {
-            alerta("No existe una cuenta con ese correo.");
-            return;
+            setTimeout(function () {
+                navigate('/');
+            }, 1000);
+        } catch (error) {
+            // Ej: "Correo o contraseña incorrectos." (401 desde el backend)
+            alerta(error.message);
         }
-        if (usuario.password !== valores.password) {
-            alerta("La contraseña es incorrecta.");
-            return;
-        }
-
-        localStorage.setItem("sesion", JSON.stringify(usuario));
-        alerta("¡Bienvenido/a de nuevo, " + usuario.nombre + "!", "success");
-
-        setTimeout(function () {
-            navigate('/');
-        }, 1000);
     }
 
     return(

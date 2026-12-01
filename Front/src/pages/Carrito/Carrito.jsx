@@ -66,7 +66,8 @@ function Carrito(){
     carrito.forEach(function (item) {
         subtotal += item.precio * item.cantidad;
     });
-    const porcentajeDescuento = sesion ? (sesion.descuentoFinal || 0) : 0;
+    // El descuento lo calcula el backend al registrarse/iniciar sesión (campo "descuento")
+    const porcentajeDescuento = sesion ? (sesion.descuento || 0) : 0;
     const montoDescuento = Math.round(subtotal * (porcentajeDescuento / 100));
     const total = subtotal - montoDescuento + COSTO_ENVIO;
 

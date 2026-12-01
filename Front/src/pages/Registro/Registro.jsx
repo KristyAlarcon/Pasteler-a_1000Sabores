@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import Formulario from "../../components/Formulario/formulario";
+import { registro } from "../../api/authApi";
+import { guardarSesion } from "../../auth/auth";
 import styles from "./registro.module.css";
 
 const camposRegistro = [
@@ -120,42 +122,33 @@ function Registro(){
         return true;
     }
 
-    function registrarUsuario(valores, alerta){
+    // POST /web/auth/registro: el backend valida, guarda el usuario y calcula el descuento
+    async function registrarUsuario(valores, alerta){
         if (validar(valores, alerta) == false) {
             return;
         }
 
-        const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-        const correo = valores.email.trim().toLowerCase();
+        try {
+            const respuesta = await registro({
+                nombre: valores.nombre.trim(),
+                apellido: valores.apellido.trim(),
+                run: valores.run.trim(),
+                fechaNacimiento: valores.fechaNacimiento,
+                correo: valores.email.trim().toLowerCase(),
+                password: valores.password,
+                codigoPromocional: valores.codigo.trim() || null
+            });
+            guardarSesion(respuesta);
 
-        // No permitir dos cuentas con el mismo correo
-        if (usuarios.some((u) => u.correo === correo)) {
-            alerta("Ya existe una cuenta registrada con ese correo.");
-            return;
+            alerta("¡Cuenta creada con éxito! Bienvenido/a " + respuesta.nombre + ".", "success");
+
+            setTimeout(function () {
+                navigate('/Catalogo');
+            }, 1200);
+        } catch (error) {
+            // Ej: "Ya existe una cuenta registrada con ese correo." (409)
+            alerta(error.message);
         }
-
-        const beneficiosUsuario = calcularBeneficios(valores);
-
-        const nuevoUsuario = {
-            nombre: valores.nombre.trim(),
-            apellido: valores.apellido.trim(),
-            run: valores.run,
-            correo: correo,
-            password: valores.password,
-            fechaNacimiento: valores.fechaNacimiento || null,
-            esEstudianteDuoc: beneficiosUsuario.esEstudianteDuoc,
-            descuentoFinal: beneficiosUsuario.descuentoFinal
-        };
-
-        usuarios.push(nuevoUsuario);
-        localStorage.setItem("usuarios", JSON.stringify(usuarios));
-        localStorage.setItem("sesion", JSON.stringify(nuevoUsuario));
-
-        alerta("¡Cuenta creada con éxito! Bienvenido/a " + nuevoUsuario.nombre + ".", "success");
-
-        setTimeout(function () {
-            navigate('/Catalogo');
-        }, 1200);
     }
 
     return(
