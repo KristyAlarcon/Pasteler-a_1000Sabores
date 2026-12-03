@@ -35,6 +35,13 @@ public class DetalleBoletaService {
         return detalles.stream().map(DetalleBoletaResponse::desde).toList();
     }
 
+    // READ (cliente): solo los detalles de las boletas del usuario con sesion
+    @Transactional(readOnly = true)
+    public List<DetalleBoletaResponse> listarMisDetalles(String correo) {
+        return detalleRepository.findByBoletaUsuarioCorreoOrderByBoletaIdDescIdAsc(correo)
+                .stream().map(DetalleBoletaResponse::desde).toList();
+    }
+
     // READ (uno)
     @Transactional(readOnly = true)
     public DetalleBoletaResponse buscar(Long id) {

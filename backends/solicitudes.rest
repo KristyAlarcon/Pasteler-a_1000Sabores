@@ -171,3 +171,7 @@ content-type: application/json
 ### Eliminar
 DELETE http://localhost:8080/web/detalle-boletas/1 HTTP/1.1
 Authorization: Bearer {{token}}
+
+### Mis detalles (cualquier usuario con sesion; solo devuelve los de sus propias boletas)
+GET http://localhost:8080/web/detalle-boletas/mis-detalles HTTP/1.1
+Authorization: Bearer {{token}}

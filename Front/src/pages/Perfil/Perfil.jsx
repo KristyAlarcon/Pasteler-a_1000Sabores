@@ -51,6 +51,7 @@ function Perfil(){
                                 <h6>Acciones</h6>
                                 <div className="d-grid gap-2">
                                     <Link to="/Catalogo" className="btn btn-primary">Ir al catálogo</Link>
+                                    <Link to="/MisCompras" className="btn btn-outline-primary">Mis compras</Link>
                                     <Link to="/Carrito" className="btn btn-outline-primary">Ver mi carrito</Link>
                                     {sesion.rol === "ADMIN" && (
                                         <Link to="/AdminBoletas" className="btn btn-outline-primary">Administrar detalle de boletas</Link>

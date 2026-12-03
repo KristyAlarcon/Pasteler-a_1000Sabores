@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,12 +20,13 @@ import com.duoc.pasteleria.models.dto.DetalleBoletaResponse;
 import com.duoc.pasteleria.models.dto.DetalleBoletaUpdateRequest;
 import com.duoc.pasteleria.services.DetalleBoletaService;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-// CRUD completo de detalle_boleta. Solo ADMIN (ver SecurityConfig)
+// CRUD completo de detalle_boleta. Solo ADMIN, salvo GET /mis-detalles que puede usar cualquier usuario con sesion (ver SecurityConfig)
 @RestController
 @RequestMapping("/web/detalle-boletas")
 @RequiredArgsConstructor
@@ -33,6 +35,12 @@ import lombok.RequiredArgsConstructor;
 public class DetalleBoletaController {
 
     private final DetalleBoletaService detalleService;
+
+    @GetMapping("/mis-detalles")
+    @Operation(summary = "Mis detalles de boleta", description = "Cualquier usuario con sesión. Devuelve solo los detalles de sus propias compras.")
+    public List<DetalleBoletaResponse> misDetalles(Authentication autenticacion) {
+        return detalleService.listarMisDetalles(autenticacion.getName());
+    }
 
     @GetMapping
     public List<DetalleBoletaResponse> listar(@RequestParam(required = false) Long boletaId) {

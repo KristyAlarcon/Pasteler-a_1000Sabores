@@ -102,6 +102,7 @@ function Boleta(){
                             </div>
 
                             <div className={"text-center " + styles.margenArriba}>
+                                <Link to="/MisCompras" className="btn btn-lg btn-outline-primary me-2">Ver mis compras</Link>
                                 <Link to="/Catalogo" className="btn btn-lg btn-primary">Seguir comprando</Link>
                             </div>
                         </>

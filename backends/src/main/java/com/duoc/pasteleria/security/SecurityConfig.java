@@ -48,6 +48,8 @@ public class SecurityConfig {
                 .requestMatchers("/web/productos/**", "/web/categorias/**").hasRole("ADMIN")
                 // boleta: cualquier usuario con sesion puede comprar (POST); detalle de boletas: solo ADMIN
                 .requestMatchers(HttpMethod.POST, "/web/boletas").authenticated()
+                // el cliente puede ver SOLO sus detalles (esta regla va antes de la de ADMIN)
+                .requestMatchers(HttpMethod.GET, "/web/detalle-boletas/mis-detalles").authenticated()
                 .requestMatchers("/web/detalle-boletas", "/web/detalle-boletas/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )

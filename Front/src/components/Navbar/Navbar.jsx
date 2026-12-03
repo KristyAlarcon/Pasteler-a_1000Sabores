@@ -47,6 +47,7 @@ function Navbar(){
                                 <Nav.Link as={NavLink} to="/AdminBoletas" className={styles.enlace}>Boletas</Nav.Link>
                             </>
                         )}
+                        {sesion && <Nav.Link as={NavLink} to="/MisCompras" className={styles.enlace}>Mis compras</Nav.Link>}
                         <Nav.Link as={NavLink} to="/Carrito" className={styles.enlace}>
                             <i className={"material-icons " + styles.iconoCarrito}>shopping_cart</i>
                             Carrito <Badge pill className={styles.badge} id="carrito-badge">{cantidadCarrito}</Badge>
