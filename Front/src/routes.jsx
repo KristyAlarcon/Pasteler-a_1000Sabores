@@ -1,13 +1,20 @@
 import { createBrowserRouter } from "react-router-dom";
 
+import RutaProtegida from "./components/RutaProtegida/RutaProtegida"
 import Admin from "./pages/Admin/Admin"
+import AdminBoletas from "./pages/AdminBoletas/AdminBoletas"
+import Boleta from "./pages/Boleta/Boleta"
 import Carrito from "./pages/Carrito/Carrito"
 import Catalogo from "./pages/Catalogo/Catalogo"
 import Inicio from "./pages/Inicio/Inicio"
 import Login from "./pages/Login/Login"
+import NoAutorizado from "./pages/NoAutorizado/NoAutorizado"
+import NotFound from "./pages/NotFound/NotFound"
+import Perfil from "./pages/Perfil/Perfil"
 import Registro from "./pages/Registro/Registro"
 
 export const routes = createBrowserRouter([
+    // ----- Rutas públicas -----
     {
         path:'/',
         element:<Inicio/>
@@ -29,7 +36,33 @@ export const routes = createBrowserRouter([
         element:<Registro/>
     },
     {
+        path:'/NoAutorizado',
+        element:<NoAutorizado/>
+    },
+
+    // ----- Rutas seguras: requieren sesión (cualquier rol) -----
+    {
+        path:'/Perfil',
+        element:<RutaProtegida><Perfil/></RutaProtegida>
+    },
+    {
+        path:'/Boleta',
+        element:<RutaProtegida><Boleta/></RutaProtegida>
+    },
+
+    // ----- Rutas seguras: solo ADMIN -----
+    {
         path:'/Admin',
-        element:<Admin/>
+        element:<RutaProtegida roles={["ADMIN"]}><Admin/></RutaProtegida>
+    },
+    {
+        path:'/AdminBoletas',
+        element:<RutaProtegida roles={["ADMIN"]}><AdminBoletas/></RutaProtegida>
+    },
+
+    // Cualquier otra dirección
+    {
+        path:'*',
+        element:<NotFound/>
     }
 ])

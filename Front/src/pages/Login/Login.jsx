@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import Formulario from "../../components/Formulario/formulario";
@@ -13,6 +13,9 @@ const camposLogin = [
 
 function Login(){
     const navigate = useNavigate();
+    const ubicacion = useLocation();
+    // RutaProtegida manda aquí al usuario sin sesión y guarda a qué página quería entrar
+    const destino = (ubicacion.state && ubicacion.state.desde) || "/";
 
     function validar(valores, alerta){
         const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -44,7 +47,7 @@ function Login(){
             alerta("¡Bienvenido/a de nuevo, " + respuesta.nombre + "!", "success");
 
             setTimeout(function () {
-                navigate('/');
+                navigate(destino, { replace: true });
             }, 1000);
         } catch (error) {
             // Ej: "Correo o contraseña incorrectos." (401 desde el backend)
