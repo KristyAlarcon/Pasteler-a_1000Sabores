@@ -104,3 +104,70 @@ content-type: application/json
 ### Eliminar producto
 DELETE http://localhost:8080/web/productos/TC003 HTTP/1.1
 Authorization: Bearer {{token}}
+
+
+### ===== BOLETAS (solo POST) =====
+# Requiere cualquier usuario con sesion. Usa el token de un CLIENTE o del ADMIN.
+# El servidor calcula precios, descuento y total: solo se envian codigo y cantidad.
+
+### Crear boleta
+POST http://localhost:8080/web/boletas HTTP/1.1
+Authorization: Bearer {{token}}
+content-type: application/json
+
+{
+    "direccion": "Av. Siempre Viva 742, Santiago",
+    "fechaEntrega": "2026-12-24",
+    "metodoPago": "debito",
+    "items": [
+        { "codigoProducto": "TC001", "cantidad": 1, "tamano": "mediana", "mensaje": "Feliz cumpleaños" },
+        { "codigoProducto": "PI001", "cantidad": 3 }
+    ]
+}
+
+### Sin token -> 401
+POST http://localhost:8080/web/boletas HTTP/1.1
+content-type: application/json
+
+{ "direccion": "x", "fechaEntrega": "2026-12-24", "metodoPago": "debito", "items": [ { "codigoProducto": "TC001", "cantidad": 1 } ] }
+
+### ===== DETALLE DE BOLETAS (CRUD, solo ADMIN) =====
+# Usa el token del admin (admin@milsabores.cl). Con token de CLIENTE responde 403.
+
+### Listar todos
+GET http://localhost:8080/web/detalle-boletas HTTP/1.1
+Authorization: Bearer {{token}}
+
+### Listar los de una boleta
+GET http://localhost:8080/web/detalle-boletas?boletaId=1 HTTP/1.1
+Authorization: Bearer {{token}}
+
+### Obtener uno
+GET http://localhost:8080/web/detalle-boletas/1 HTTP/1.1
+Authorization: Bearer {{token}}
+
+### Agregar una linea a una boleta existente
+POST http://localhost:8080/web/detalle-boletas HTTP/1.1
+Authorization: Bearer {{token}}
+content-type: application/json
+
+{
+    "boletaId": 1,
+    "codigoProducto": "PT001",
+    "cantidad": 2
+}
+
+### Actualizar (cambia cantidad/tamano/mensaje y recalcula la boleta)
+PUT http://localhost:8080/web/detalle-boletas/1 HTTP/1.1
+Authorization: Bearer {{token}}
+content-type: application/json
+
+{
+    "cantidad": 2,
+    "tamano": "grande",
+    "mensaje": "Con mucho cariño"
+}
+
+### Eliminar
+DELETE http://localhost:8080/web/detalle-boletas/1 HTTP/1.1
+Authorization: Bearer {{token}}

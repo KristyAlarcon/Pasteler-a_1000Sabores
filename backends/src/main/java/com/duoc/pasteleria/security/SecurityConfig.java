@@ -46,6 +46,9 @@ public class SecurityConfig {
                 .requestMatchers("/doc/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/web/productos/**", "/web/categorias/**").permitAll()
                 .requestMatchers("/web/productos/**", "/web/categorias/**").hasRole("ADMIN")
+                // boleta: cualquier usuario con sesion puede comprar (POST); detalle de boletas: solo ADMIN
+                .requestMatchers(HttpMethod.POST, "/web/boletas").authenticated()
+                .requestMatchers("/web/detalle-boletas", "/web/detalle-boletas/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             // sin token (o con token vencido) responde 401
@@ -83,4 +86,4 @@ public class SecurityConfig {
         return source;
     }
 
-}
+}
