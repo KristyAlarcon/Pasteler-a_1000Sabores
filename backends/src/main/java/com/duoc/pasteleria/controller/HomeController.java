@@ -19,6 +19,6 @@ public class HomeController {
                 "estado", "activo",
                 "documentacion", "/doc/swagger-ui.html",
                 "endpoints", List.of("/web/auth/registro", "/web/auth/login", "/web/productos", "/web/categorias",
-                        "/web/boletas", "/web/detalle-boletas"));
+                        "/web/boletas", "/web/detalle-boletas", "/web/usuarios"));
     }
 }

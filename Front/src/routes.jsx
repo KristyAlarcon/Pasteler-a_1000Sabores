@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router-dom";
 import RutaProtegida from "./components/RutaProtegida/RutaProtegida"
 import Admin from "./pages/Admin/Admin"
 import AdminBoletas from "./pages/AdminBoletas/AdminBoletas"
+import AdminUsuarios from "./pages/AdminUsuarios/AdminUsuarios"
 import Boleta from "./pages/Boleta/Boleta"
 import Carrito from "./pages/Carrito/Carrito"
 import Catalogo from "./pages/Catalogo/Catalogo"
@@ -63,6 +64,10 @@ export const routes = createBrowserRouter([
     {
         path:'/AdminBoletas',
         element:<RutaProtegida roles={["ADMIN"]}><AdminBoletas/></RutaProtegida>
+    },
+    {
+        path:'/AdminUsuarios',
+        element:<RutaProtegida roles={["ADMIN"]}><AdminUsuarios/></RutaProtegida>
     },
 
     // Cualquier otra dirección

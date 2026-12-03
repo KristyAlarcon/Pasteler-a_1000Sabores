@@ -175,3 +175,9 @@ Authorization: Bearer {{token}}
 ### Mis detalles (cualquier usuario con sesion; solo devuelve los de sus propias boletas)
 GET http://localhost:8080/web/detalle-boletas/mis-detalles HTTP/1.1
 Authorization: Bearer {{token}}
+
+### ===== USUARIOS (solo ADMIN) =====
+
+### Listar usuarios registrados (con token de CLIENTE responde 403)
+GET http://localhost:8080/web/usuarios HTTP/1.1
+Authorization: Bearer {{token}}

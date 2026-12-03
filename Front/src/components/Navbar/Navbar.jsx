@@ -45,6 +45,7 @@ function Navbar(){
                             <>
                                 <Nav.Link as={NavLink} to="/Admin" className={styles.enlace}>Administrar</Nav.Link>
                                 <Nav.Link as={NavLink} to="/AdminBoletas" className={styles.enlace}>Boletas</Nav.Link>
+                                <Nav.Link as={NavLink} to="/AdminUsuarios" className={styles.enlace}>Usuarios</Nav.Link>
                             </>
                         )}
                         {sesion && <Nav.Link as={NavLink} to="/MisCompras" className={styles.enlace}>Mis compras</Nav.Link>}
