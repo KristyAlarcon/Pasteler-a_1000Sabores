@@ -8,6 +8,7 @@ import Carrito from "./pages/Carrito/Carrito"
 import Catalogo from "./pages/Catalogo/Catalogo"
 import Inicio from "./pages/Inicio/Inicio"
 import Login from "./pages/Login/Login"
+import MisCompras from "./pages/MisCompras/MisCompras"
 import NoAutorizado from "./pages/NoAutorizado/NoAutorizado"
 import NotFound from "./pages/NotFound/NotFound"
 import Perfil from "./pages/Perfil/Perfil"
@@ -48,6 +49,10 @@ export const routes = createBrowserRouter([
     {
         path:'/Boleta',
         element:<RutaProtegida><Boleta/></RutaProtegida>
+    },
+    {
+        path:'/MisCompras',
+        element:<RutaProtegida><MisCompras/></RutaProtegida>
     },
 
     // ----- Rutas seguras: solo ADMIN -----

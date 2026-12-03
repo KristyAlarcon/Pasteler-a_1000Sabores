@@ -11,4 +11,7 @@ import com.duoc.pasteleria.models.entities.DetalleBoleta;
 public interface DetalleBoletaRepository extends JpaRepository<DetalleBoleta, Long> {
 
     List<DetalleBoleta> findByBoletaId(Long boletaId);
+
+    // detalles de las boletas de un usuario (por su correo), la boleta mas nueva primero
+    List<DetalleBoleta> findByBoletaUsuarioCorreoOrderByBoletaIdDescIdAsc(String correo);
 }

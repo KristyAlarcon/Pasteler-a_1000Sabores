@@ -15,3 +15,7 @@ export const agregarDetalle = (detalle) => request("/web/detalle-boletas", "POST
 export const actualizarDetalle = (id, detalle) => request(`/web/detalle-boletas/${id}`, "PUT", detalle);
 
 export const eliminarDetalle = (id) => request(`/web/detalle-boletas/${id}`, "DELETE");
+
+// GET /web/detalle-boletas/mis-detalles: lo puede usar cualquier usuario con sesión (no solo ADMIN).
+// Devuelve únicamente los detalles de las boletas del usuario que hizo la petición.
+export const obtenerMisDetalles = () => request("/web/detalle-boletas/mis-detalles");
